@@ -16,6 +16,10 @@
             src: url(assets/JetBrainsMono.ttf);
         }
 
+        * {
+            box-sizing: border-box;
+        }
+
         :root {
             /* --font1 for GAME WORD GRIDS ETC */
             --font1: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
@@ -38,6 +42,8 @@
 
             --rounding: 2cqi;
             --rounding-small: 1cqi;
+
+            /* --gradient: linear-gradient(to top, var(--bg), #000001, var(--bg), var(--bg), var(--bg)); */
 
             --bg: #123;
             --text: #cde;
@@ -103,15 +109,6 @@
 
 
 
-
-
-        /* * {box-sizing: border-box;} */
-
-        * {
-            box-sizing: border-box;
-        }
-
-
         .firebrick {
             --rounding: 8cqi;
             --rounding-small: 4cqi;
@@ -175,7 +172,7 @@
 
             --rounding: 6cqi;
             --rounding-small: 2cqi;
-            --gradient: linear-gradient(to top, var(--bg), #625, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #625, var(--bg), var(--bg), var(--bg)); */
 
             --bg: #310;
             --text: #f84;
@@ -322,7 +319,7 @@
         .dark-grey {
             --rounding: 8%;
             --rounding-small: 16%;
-            --gradient: linear-gradient(to top, var(--bg), #233, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #233, var(--bg), var(--bg), var(--bg)); */
 
             --bg: #111;
             --text: #ccc;
@@ -343,9 +340,9 @@
             --gridcell-text: var(--wordcell-text);
             --gridcell-border: 0.75cqi solid var(--accent);
 
-            --button: transparent;
-            --button-text: var(--text);
-            --button-border: 0.75cqi solid var(--accent);
+            --button: var(--wordcell-text);
+            --button-text: var(--bg);
+            --button-border: 0.75cqi solid var(--wordcell-text);
 
             --selected-cell: var(--text);
             --selected-text: var(--bg);
@@ -453,7 +450,7 @@
         .flavin {
             --rounding: 4cqi;
             --rounding-small: 2cqi;
-            --gradient: linear-gradient(to top, var(--bg), #139, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #139, var(--bg), var(--bg), var(--bg)); */
 
             --bg: #013;
             --text: #cef;
@@ -508,7 +505,7 @@
             --gridcell-text: var(--wordcell-text);
             --gridcell-border: 0.75cqi solid var(--gridcell);
 
-            --button: var(--bg);
+            --button: var(--accent);
             --button-text: var(--text);
             --button-border: 0.75cqi solid var(--accent);
 
@@ -520,7 +517,7 @@
         .winery {
             --rounding: 2cqi;
             --rounding-small: 1cqi;
-            --gradient: linear-gradient(to top, var(--bg), #503, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #503, var(--bg), var(--bg), var(--bg)); */
 
 
             --bg: #312;
@@ -545,6 +542,8 @@
             --gridcell-text: var(--text);
             --gridcell-border: 0.75cqi solid var(--wordcell);
 
+            
+
             --selected-cell: var(--text);
             --selected-text: var(--disabled);
             --selected-border: 0.75cqi solid var(--selected-cell);
@@ -559,7 +558,7 @@
             --text: #456;
 
             --accent: #abc;
-            --accent-text: #text;
+            --accent-text: var(--text);
 
             --positive-feedback: #7da;
 
@@ -578,13 +577,16 @@
             --selected-text: var(--bg);
             --selected-border: 0.75cqi solid var(--selected-cell);
 
+            --button: var(--accent);
+            --button-text: var(--accent-text);
+            --button-border: 0.75cqi solid var(--accent);
 
         }
 
         .blue-pops {
             --rounding: 2cqi;
             --rounding-small: 2cqi;
-            --gradient: linear-gradient(to top, var(--bg), #c93, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #c93, var(--bg), var(--bg), var(--bg)); */
 
 
             --bg: #024;
@@ -614,7 +616,7 @@
         .pinko {
             --rounding: 3cqi;
             --rounding-small: 1.5cqi;
-            --gradient: linear-gradient(to top, var(--bg), #c7c, var(--bg), var(--bg), var(--bg));
+            /* --gradient: linear-gradient(to top, var(--bg), #c7c, var(--bg), var(--bg), var(--bg)); */
 
             --bg: #fdf;
             --text: #606;
@@ -635,7 +637,7 @@
             --gridcell-text: var(--text);
             --gridcell-border: 0.75cqi solid var(--accent);
 
-            --button: transparent;
+            --button: var(--accent);
             --button-text: var(--text);
             --button-border: 0.75cqi solid var(--accent);
 
@@ -738,14 +740,14 @@
         }
 
         .too-light {
-            --rounding: 1cqi;
-            --rounding-small: 0.5cqi;
+            --rounding: 0.5cqi;
+            --rounding-small: 0.25cqi;
 
             --bg: #fff;
             --text: #666;
 
-            --accent: #eee;
-            --accent-text: #555;
+            --accent: #ddd;
+            --accent-text: #444;
 
             --positive-feedback: #7cf;
 
@@ -2790,6 +2792,19 @@
             opacity: 0%;
         }
 
+        .button-badge {
+            font-size: 0.6rem;
+            border-radius: var(--rounding);
+            padding-block: 0;
+            padding-inline: 2cqi;
+            margin-inline: 0.5cqi;
+            background: var(--bg);
+            color: var(--button);
+            border: 0.5cqi solid var(--button);
+            opacity: 0.8;
+
+        }
+
         .rewards {
             font-size: 0.7rem;
             border-radius: var(--rounding);
@@ -3519,9 +3534,9 @@
             <div class="grid" id="letterGrid"></div>
             <!-- <div></div> -->
             <div id="right-rail" class="rail right-rail">
-                <button id="actionBtn" class="rail-btn span-2">PLAY</button>
+                <button id="actionBtn" class="rail-btn">PLAY</button>
                 <!-- <button id="dummyBtn3" class="rail-btn span-0 opacity-hide">?</button> -->
-                <button id="gridRefreshBtn" class="rail-btn">&#x25A6;&#xFE0E;</button>
+                <button id="gridRefreshBtn" class="rail-btn span-2">&#x25A6;&#xFE0E;</button>
                 <button id="missions-help-btn" class="missions-help-btn">?</button>
                 <!-- <button id="longwordBtn" class="longwordBtn">&#8596;</button> -->
 
@@ -4624,23 +4639,14 @@
 
             localStorage.removeItem("stringchainStateV3");
             localStorage.removeItem("isDisqualified");
-
-            if (currentTheme !== "default") {
-            document.documentElement.classList.remove(currentTheme);
-            currentTheme = "default";
-            localStorage.setItem("theme", currentTheme);
-            document.documentElement.classList.add(currentTheme);
-        }
-            
-            // themeToggle.click();
-
             gameID = new Date().toISOString().slice(0, 19).replace('T', ' ');
             gridSize = 3;
             cellSize = 14;
             checkPlayAreaMeasurements();
             missionsBtn.classList.add("span-0");
             // dummyBtn3.classList.add("span-0");
-            gridRefreshBtn.classList.remove("span-2");
+            // gridRefreshBtn.classList.remove("span-2");
+            actionBtn.classList.remove("span-2");
             grid = [];
             score = 0;
             chain = 0;
@@ -5334,7 +5340,7 @@
             messageElement.innerHTML = `<span>PLAY A SETUP MOVE!</span>`;
             showTemporaryMessage();
             bonusBtn.classList.add('specialMode');
-            actionBtn.textContent = "SET UP";
+            actionBtn.textContent = "SETUP";
             saveGameState();
             return;
         }
@@ -5394,7 +5400,7 @@
 
         //THEMES
         const themeToggle = document.getElementById("themeToggle");
-        const themes = ["default", "expo", "firebrick", "not-too-light", "minimal-liminal", "minimal-animal", "pinko", "too-light", "fruit-salad", "tannery", "blooey", "winery", "blue-pops", "first-red", "green-pops", "schmurple", "dark-grey", "greenery", "hi-contrast", "first-green", "yello-pops", "flavin"];
+        const themes = ["default", "firebrick", "first-green", "first-red", "fruit-salad", "hi-contrast", "green-pops", "tannery", "dark-grey", "not-too-light", "expo", "blooey", "flavin", "schmurple", "winery", "minimal-liminal", "blue-pops", "pinko", "greenery", "minimal-animal", "yello-pops", "too-light"];
         let currentTheme = localStorage.getItem("theme") || "default";
         if (currentTheme !== "default") {
             document.documentElement.classList.add(currentTheme);
@@ -5573,12 +5579,12 @@
                 loadLocalWords();
                 if (gridSize == 3) {
                     missionsBtn.classList.add("span-0");
-                    gridRefreshBtn.classList.remove("span-2");
+                    actionBtn.classList.remove("span-2");
                     milestonesBtn.classList.add("hidden");
                     searchBtn.classList.add("opacity-hide");
                     missionsBtn.classList.add("hidden");
                 } else if ((gridSize == 4) && (chain >= 32)) {
-                    gridRefreshBtn.classList.add("span-2");
+                    actionBtn.classList.add("span-2");
                     milestonesBtn.classList.remove("hidden");
                     searchBtn.classList.remove("opacity-hide");
                     missionsBtn.classList.remove("span-0");
@@ -5586,7 +5592,7 @@
                     missionsBtn.classList.remove("opacity-hide");
                 } else if ((gridSize == 4) && (chain < 32)) {
                     missionsBtn.classList.remove("span-0");
-                    gridRefreshBtn.classList.add("span-2");
+                    actionBtn.classList.add("span-2");
                     milestonesBtn.classList.remove("hidden");
                     searchBtn.classList.add("opacity-hide");
                     missionsBtn.classList.remove("hidden");
@@ -5894,11 +5900,11 @@
 
         function updateBonusButton() {
             if (setupMovesAvailable > 0) {
-                bonusBtn.innerHTML = `${setupMovesAvailable} &#x29C9;&#xFE0E;`;
+                bonusBtn.innerHTML = `<span class="button-badge">${setupMovesAvailable}</span><br><big><big><big><big><big>&#x29C9;&#xFE0E;</big></big></big></big></big>`;
                 bonusBtn.classList.remove('disabled');
                 bonusBtn.disabled = false;
             } else {
-                bonusBtn.innerHTML = `&#x29C9;&#xFE0E;`;
+                bonusBtn.innerHTML = `<span class="button-badge">${setupMovesAvailable}</span><br><big><big><big><big><big>&#x29C9;&#xFE0E;</big></big></big></big></big>`;
                 bonusBtn.classList.add('disabled');
                 bonusBtn.disabled = true;
             }
@@ -5907,12 +5913,12 @@
         function updateGridRefreshButton() {
             if (gridRefreshBonusesAvailable > 0) {
                 // gridRefreshBtn.textContent = `# ${gridRefreshBonusesAvailable}`;
-                gridRefreshBtn.innerHTML = `&boxplus;&#xFE0E; ${gridRefreshBonusesAvailable}`;
+                gridRefreshBtn.innerHTML = `<big><big><big><big><big>&boxplus;&#xFE0E;</big></big></big></big></big><br><span class="button-badge">${gridRefreshBonusesAvailable}</span>`;
 
                 gridRefreshBtn.classList.remove('disabled');
                 gridRefreshBtn.disabled = false;
             } else {
-                gridRefreshBtn.innerHTML = `&boxplus;&#xFE0E;`;
+                gridRefreshBtn.innerHTML = `<big><big><big><big><big>&boxplus;&#xFE0E;</big></big></big></big></big><br><span class="button-badge">${gridRefreshBonusesAvailable}</span>`;
                 gridRefreshBtn.classList.add('disabled');
                 gridRefreshBtn.disabled = true;
             }
@@ -7326,11 +7332,11 @@
                     const singleIdx = lettersOnly.indexOf(single);
                     textContents[singleIdx] = '';
                     movePreview.innerHTML = `<span>${currentWord} &rarr; ${textContents.join('')}</span>`;
-                    console.log("Single selection preview:", textContents.join(''));
+                    // console.log("Single selection preview:", textContents.join(''));
                     return;
                 } else if (selected[0].dataset.type === 'insert' || selected[0].dataset.type === 'grid') {
                     movePreview.innerHTML = '';
-                    console.log("Single selection preview: no change for insert/grid alone");
+                    // console.log("Single selection preview: no change for insert/grid alone");
                     return;
                 };
             }
@@ -7672,7 +7678,7 @@
                 // missionsBtn.classList.remove("span-0");
                 if (chain < 32) { missionsBtn.classList.add("opacity-hide"); missionsBtn.classList.remove("hidden"); }
                 // dummyBtn3.classList.remove("span-0");
-                gridRefreshBtn.classList.add("span-2");
+                actionBtn.classList.add("span-2");
 
                 playedWords.add("(4x4)");
                 gridMsgCue = true;
