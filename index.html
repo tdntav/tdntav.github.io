@@ -4637,6 +4637,13 @@
             // getHighScores();
             updateAllTimeStats();
 
+            // Reset Theme if not default
+            if (currentTheme !== "default") {
+                document.documentElement.classList.remove(currentTheme);
+                currentTheme = "default"
+                localStorage.setItem("theme", currentTheme);
+            }
+
             localStorage.removeItem("stringchainStateV3");
             localStorage.removeItem("isDisqualified");
             gameID = new Date().toISOString().slice(0, 19).replace('T', ' ');
