@@ -122,7 +122,7 @@
             --positive-feedback: #fd0;
             --pos-fb-text: var(--bg);
 
-            --special-mode: #71a;
+            --special-mode: #37c;
             --disabled: #555;
 
             --wordcell: var(--accent);
@@ -152,7 +152,7 @@
             --positive-feedback: #0f8;
             --pos-fb-text: var(--bg);
 
-            --special-mode: #a7c;
+            --special-mode: #dfd;
             --disabled: #243;
 
             --wordcell: var(--accent);
@@ -212,7 +212,7 @@
             --positive-feedback: #adf;
 
             --disabled: #b8b;
-            --special-mode: #a7f;
+            --special-mode: #a06;
 
             --wordcell: var(--accent);
             --wordcell-text: #fff;
@@ -269,7 +269,7 @@
             --positive-feedback: #396;
 
             --disabled: #666;
-            --special-mode: #a53;
+            --special-mode: #cfa;
 
             --wordcell: #ccc;
             --wordcell-text: #333;
@@ -364,7 +364,7 @@
             --positive-feedback: #396;
 
             --disabled: #789;
-            --special-mode: #47c;
+            --special-mode: #fed;
 
             --wordcell: var(--accent);
             --wordcell-text: var(--accent-text);
@@ -382,13 +382,13 @@
         }
 
         .expo {
-            --rounding: 2cqi;
-            --rounding-small: 1cqi;
+            --rounding: 5cqi;
+            --rounding-small: 2.5cqi;
 
             --bg: #102;
             --text: #c8f;
 
-            --accent: #a6d;
+            --accent: #73a;
             --accent-text: #edf;
 
             --positive-feedback: #fff;
@@ -532,7 +532,7 @@
             /* --disabled: #435; */
             --disabled: #435;
 
-            --special-mode: #a4a;
+            --special-mode: #c84;
 
             --wordcell: var(--accent);
             --wordcell-text: var(--accent-text);
@@ -626,7 +626,7 @@
 
             --positive-feedback: #5b8;
 
-            --special-mode: #02a;
+            --special-mode: #84f;
             --disabled: #a4a;
 
             --wordcell: #fff;
@@ -751,7 +751,7 @@
 
             --positive-feedback: #7cf;
 
-            --special-mode: #e90;
+            --special-mode: #27a;
             --disabled: #aaa;
 
             --wordcell: var(--accent);
@@ -1628,9 +1628,10 @@
 
         #searchInput {
             /* box-sizing: border-box; */
-            width: 53cqi;
+            width: 71.5cqi;
             display: block;
-            background-image: linear-gradient(to left, var(--bg), var(--accent));
+            /* background-image: linear-gradient(to left, var(--bg), var(--accent)); */
+            background: var(--accent);
             color: var(--gridcell-text);
             border: none;
             font-size: 1rem;
@@ -3647,8 +3648,8 @@
 
     <div id="searchModal" class="modal hidden">
         <div class="modal-search">
-            <p style="text-align:center;font-size:0.4rem; padding:0;opacity:50%;">
-                Tap or click on a search result to jump to its position in your wordlist</p>
+            <p style="text-align:center;font-size:0.5rem; padding:0;opacity:50%;">
+                Tap on a search result to jump to its position in your wordlist</p>
 
             <div id="keyboardContainer" class="custom-keyboard"></div>
 
@@ -3661,7 +3662,7 @@
             <div id="history2"></div>
             <!-- style="overflow-y: auto;overscroll-behavior: contain;display: flex;align-items: center;" -->
             <div id="searchResults" class="search-results"></div>
-            <h4 style="position:absolute;top:2cqi;">SEARCH PLAYED WORDS &#11072;</h4>
+            <h4 style="position:absolute;top:2cqi;background:var(--bg);padding-inline:2cqi;border-radius:var(--rounding-small)">SEARCH PLAYED WORDS &#11072;</h4>
             <!-- </div> -->
         </div>
     </div>
